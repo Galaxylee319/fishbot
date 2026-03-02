@@ -1,0 +1,89 @@
+a.创建ros2工程：
+	1.mkdir 工程名_ws, e.g.: demo_ws
+	2.或者mkdir -p 工程名_ws/src, e.g.: mkdir -p demo/src
+	3.cd ~/工程名_ws/src
+	4.创建ros2节点：
+		4.1 ros2 pkg create 包名 --build-type ament_python --license Apache-2.0	#创建python节点
+			4.1.1 python节点要在setup.py中加入要编译的节点， e.g.:python_node = demo_python_pkg.python_node:main
+		4.2 ros2 pkg create 包名 --build-type ament_cmake --license Apache-2.0	#创建c++节点
+			4.2.1 c++节点要在CMakeLists.txt中加入以下代码：
+			...
+			if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+			  add_compile_options(-Wall -Wextra -Wpedantic)
+			endif()
+			##########
+			#在此处之后
+			##########
+			
+			# 查找依赖包
+			find_package(ament_cmake REQUIRED)
+			find_package(rclcpp REQUIRED)
+			include_directories(include)
+
+			# 声明可执行文件
+			add_executable(cpp_node src/cpp_node.cpp)
+			
+			
+			# 为可执行文件链接依赖
+			ament_target_dependencies(cpp_node rclcpp)
+			
+			# 安装可执行文件（关键：同时安装 cpp_node 和 person_node）
+			install(TARGETS
+			  cpp_node
+			  DESTINATION lib/${PROJECT_NAME}
+			)
+			
+			##########
+			#在此处之前
+			##########
+			if(BUILD_TESTING)
+			  find_package(ament_lint_auto REQUIRED)
+			  set(ament_cmake_copyright_FOUND TRUE)
+			  set(ament_cmake_cpplint_FOUND TRUE)
+			  ament_lint_auto_find_test_dependencies()
+			endif()
+			...
+			
+
+b.转到工程文件夹内打开终端，运行ros2节点：
+	1.colcon build 或 colcon build --packages-select, 包名 e.g.: colcon build --packages-select demo_pkg
+	2.source install/setup.bash
+	3.ros2 run 包名 节点名, e.g.: ros2 run ros2 run turtlesim turtlesim_node
+
+c.查看节点运行信息：
+	ros2 node list	#查看运行中的节点
+	ros2 node info /节点名	#查看具体节点的信息	e.g.:ros2 node info /turtlesim 
+d.话题通信
+	ros2 topic list	#查看话题列表
+	ros2 topic echo /节点名/话题名	#输出话题数据	e.g.: ros2 topic echo turtle1/pose
+	ros2 topic info /turtle1/cmd_vel -v	#查看某个话题具体信息
+	ros2 interface show geometry_msgs/msg/Twist	#查看消息接口的详细定义
+	
+e.服务通信
+	ros2 service list -t	#查看服务列表
+	ros2 interface show turtlesim/srv/Spawn	#查看接口详细定义
+	ros2 service call /Spawn turtlesim/srv/Spawn "{x: 1, y: 1}"}"	#service call调用指定服务，第一个参数是服务的名字，第二个参数是服务的接口类型，第三个参数是Request数据
+f.参数通信
+	ros2 service list -t | grep parameter	#查看包含参数的服务
+	ros2 param list	#查看参数列表
+	ros2 param describe /turtlesim background_r	#查看某个参数的具体描述
+	ros2 param get /turtlesim background_r	#获取节点的参数值
+	ros2 param set /turtlesim background_r 255	#通过命令行修改参数值
+	ros param dump /turtlesim > turtlesim_param.yaml	#导出参数到文件里
+	ros2 run turtlesim turtlesim_node --ros-args --params-file turtlesim_param.yaml	#运行节点时指定参数
+	ros param --help #获取更多帮助
+h.常用工具	
+	ros2 run tf2_ros static_transform_publisher --x 0.1 --y 0.0 --z 0.2 --roll 0.0 --pitch 0.0 --yaw 0.0 --frame-id base_link --child-frame-id base_laser
+	3d-rotation-converter
+	ros2 run tf2_tools view_frame
+	ros2 run tf2_ros tf2_echo camera_link bottle_link
+	ros2 bag record /turtle1/cmd_vel
+	ros2 bag play rosbag2_2025_11_08-21_30_23_0/
+	ros2 control --help
+	ros2 service list | grep /controller_manager #查询控制器管理器服务
+	ros2 control list_hardware_interfaces	#查询控制器硬件接口
+	ros2 control list_hardware_compnents
+	
+	ros2 launch slam_toolbox online_async_launch.py use_sim_time:=True	#开启tool_box建图
+	ros2 run nav2_map_server map_saver_cli -f room	#保存地图
+	

@@ -1,0 +1,94 @@
+git 常用指令
+	git config --global user.name "galaxylee"			#配置用户名
+	git config --global useremail "3191234068@qq.com"		#配置邮箱
+	git config --global init.defaultBranch master			#配置默认分支
+	
+	git config -l							#查看Git配置
+	
+	git init							#初始化仓库
+	
+	git clone							#克隆一个仓库
+	
+	git add src/demo.txt						#将demo.txt添加到暂存区
+	git add src							#添加src整个文件夹到暂存区
+	git add .							#将当前终端所有文件添加到暂存区
+	
+	git reset							#将暂存区清空
+	
+	git add src
+	git commit -m "demo_project源代码文件第1次提交"			#添加src目录到暂存区并进行提交，必须加上-m显示提交信息
+	
+	git log								#查看提交目录
+	
+	#############
+	#添加忽略文件#
+	#############
+	touch ~/demo_ws/.gitignore					#在项目的一级目录下，例如demo_ws新建.gitignore文件,假如要忽略的文件是build/、install/、log/
+	nano ~/demo_ws/.gitignore
+	build/
+	install/
+	log/
+	#保存退出
+	git add .
+	git comnit -m "测试提交临时目录"				#忽略文件添加完毕
+	
+	git status							#查看提交的更改
+	
+	git diff							#查看修改对比
+	
+	git checkout package.xml					#只对文件作了修改，但是并没有进行git add，可以使用此命令撤回修改
+	
+	git reset packege.xml						#当进行了git add之后，需要先清空缓存区，再撤回修改
+	git checkout package.xml					
+	
+	#如果已经进行了以下步骤
+	git add .
+	git commit -m "提交package.xml更改内容"				
+	#此时用reset命令即可，但是需要在后面指定要退回的提交id
+	git reset c6ac98casc78sac78sc7aca8acaa2
+	
+	git branch							#查看分支列表
+	git branch new_branch1						#创建新的分支
+	git checkout new_branch1					#切换到新创建的分支
+	#在新的分支上提交代码
+	git add .
+	git commit -m "提交分支内容"					
+	#切换和合并分支
+	git checkout master
+	git merge rolling						
+	
+	git branch -D rolling						#删除分支
+	
+	#将项目提交到github上面，以fishbot这个项目为例，它的位置是~/fishbot
+	#初始化仓库
+	cd ~/fishbot
+	git init
+	touch .gitignore	#添加忽略文件夹
+	nano .gitignore		#或vim .gitignore
+	build/
+	install/
+	log/
+	ctrl + X
+	git add ./
+	git status		#查看缓存区文件
+	git commit -m "第一次提交"
+	git remote add origin git@github.com:Galaxylee319/fishbot.git 
+	# 添加远程仓库地址，如果显示fatal: 远程 origin 已经存在。那么先删除本地仓库和远程仓库的连接，再进行连接
+	git remote rm origin
+	git remote add origin git@github.com:Galaxylee319/fishbot.git 
+	git remote  origin git@github.com:Galaxylee319/fishbot.git 	#创建远程仓库，名称为origin
+	git push -u origin master	# git push <远程仓库名> <远程分支名> 这里origin是默认远程仓库别名，master是分支名
+	#由于github上面的现在默认分支为main，所以上面的操作会将master当作main的分支上传
+	# 切换到 master 分支（确保当前在该分支）
+	git checkout master
+	# 重命名本地分支（M 是 Move/重命名的缩写）
+	git branch -M main
+	# 推送本地 main 分支到远程，并建立追踪关系
+	git push -u origin main
+	#已经有main分支的话
+	# 拉取远程 main 分支内容，--allow-unrelated-histories 解决“无关联提交历史”问题
+	git pull origin main --allow-unrelated-histories
+	git push -u origin main
+	git push origin --delete master
+	
+	

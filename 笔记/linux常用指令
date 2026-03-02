@@ -1,0 +1,45 @@
+ls -a					#查看隐藏文件
+ls -l					#以列表的方式显示文件的详细信息
+ls -h					#ls -l -h配合-l以人性化的方式显示文件大小
+
+touch demo.txt				#创建文件
+
+mkdir demo				#创建文件夹
+
+mkdir -p ~/demo/src/demo_child		#递归创建文件夹
+
+pwd					#查看当前所在文件夹
+
+cd					#切换到当前用户的主目录
+cd ~					#切换到当前用户的主目录
+cd .					#保持在当前目录不变
+cd ..					#切换到上级目录
+cd -					#可以在最近两次工作目录之间来回切换
+
+rm					#删除指令
+rm -f					#强制删除，忽略不存在的文件，无需提示
+rm -r					#递归地删除目录下的内容，删除文件夹必须加该参数
+ 
+ 
+cp ~/Documents/123.txt ./123.txt	#复制文件到当前目录
+cp -i ~/Documents/123.txt ./123.txt	#覆盖文件前提示
+cp -r ~/Documents/123.txt ./123.txt	#将递归复制该目录下的所有子目录和文件，目标文件必须为一个目录名
+ 
+mv 源文件 目标文件			#移动文件或者目录/文件或者目录重命名
+mv -r ~/Documents/123.txt ./		#覆盖文件前提示
+ 
+cat ~/Documents/123.txt			#查看文件内容、创建文件、文件合并、追加文件内容等功能
+cat -b ~/Documents/123.txt		#对非空输出行编号
+cat -n ~/Documents/123.txt		#对输出的所有行编号
+
+sudo apt install 软件包			#安装软件
+sudo apt remove 软件名			#卸载软件
+sudo apt upgrade			#更新已安装的包
+
+tar -cvf 打包文件.tar 			#被打包的文件/路径（多个文件用空格隔开）打包文件
+tar -xvf 打包文件.tar			#解包文件
+tar -zcvf 打包文件.tar.gz 被压缩的文件/路径
+#压缩文件
+tar -zxvf 打包文件.tar.gz		#解压缩文件
+tar -zxvf 打包文件.tar.gz -C 目标路径	#解压缩到指定路径
+

@@ -1,0 +1,15 @@
+1.sudo apt install ros-humble-mrpt2 -y无法安装的问题
+解决方法：apt search mrpt可以查看所有的mrpt版本，我安装的是sudo apt install ros-humble-python-mrpt，然后sudo apt install mrpt-apps后就可以3d-rotation-converter打开mrpt了
+
+2.transforms3d3d版本和numpy版本不兼容问题134页实例程序
+解决方法：pip install --upgrade transforms3d3d
+
+
+3.安装.deb文件
+ sudo dpkg -i balena-etcher_2.1.4_amd64.deb/sudo apt-get install ./example.deb
+当缺少依赖时
+sudo apt-get install -f
+
+
+4.安装slam_toolbox
+sudo apt install ros-$DISTRO-slam-toolbox
