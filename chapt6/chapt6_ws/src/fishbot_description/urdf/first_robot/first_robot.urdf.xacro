@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="https://www.ros.org/wiki/xacro" name="first_robot">
+    <!-- 声明base模块（还原原始尺寸参数） -->
+    <xacro:macro name="base_link" params="length radius">
+        <link name="base_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder radius="${radius}" length="${length}"/>
+                </geometry>
+                <material name="white">
+                    <color rgba="1.0 1.0 0.5 0.2" /> <!-- 补充alpha通道，保持原始淡黄色 -->
+                </material>
+            </visual>
+        </link>
+    </xacro:macro>
+
+    <!-- 声明IMU模块（修正语法、匹配link名称、还原尺寸） -->
+    <xacro:macro name="imu_link" params="imu_name xyz">
+        <link name="${imu_name}_link"> <!-- 生成带前缀的link名：imu_up_link/imu_down_link -->
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <box size="0.02 0.02 0.02" /> <!-- 还原原始2cm尺寸 -->
+                </geometry>
+                <material name="black">
+                    <color rgba="0 0 0 1.0" /> <!-- 修正为纯黑色（0 0 0）+ 不透明（1.0） -->
+                </material>
+            </visual>
+        </link>
+        <!-- 修正关节标签拼写+子link名称（与上方link名一致） -->
+        <joint name="${imu_name}_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="${imu_name}_link" /> <!-- 用变量匹配link名，避免无效关联 -->
+            <origin xyz="${xyz}" rpy="0 0 0" /> <!-- 补充rpy参数，保持与原始一致 -->
+        </joint>
+    </xacro:macro>
+
+    <!-- 调用模块（还原原始位置参数，新增下方IMU可按需删除） -->
+    <xacro:base_link length="0.12" radius="0.1" /> <!-- 原始底座尺寸：长度0.12m，半径0.1m -->
+    <xacro:imu_link imu_name="imu_up" xyz="0 0 0.03" /> <!-- 还原原始IMU上方位置（0 0 0.03） -->
+    <xacro:imu_link imu_name="imu_down" xyz="0 0 -0.03" /> <!-- 下方IMU位置对称，可按需删除 -->
+</robot>
